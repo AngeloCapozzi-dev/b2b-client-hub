@@ -14,7 +14,214 @@ export type Database = {
   }
   public: {
     Tables: {
-      [_ in never]: never
+      aziende: {
+        Row: {
+          cap: string | null
+          citta: string | null
+          created_at: string
+          email: string | null
+          id: string
+          indirizzo: string | null
+          nome: string
+          note: string | null
+          provincia: string | null
+          sito_web: string | null
+          telefono: string | null
+          tipo: Database["public"]["Enums"]["tipo_azienda"]
+        }
+        Insert: {
+          cap?: string | null
+          citta?: string | null
+          created_at?: string
+          email?: string | null
+          id?: string
+          indirizzo?: string | null
+          nome: string
+          note?: string | null
+          provincia?: string | null
+          sito_web?: string | null
+          telefono?: string | null
+          tipo?: Database["public"]["Enums"]["tipo_azienda"]
+        }
+        Update: {
+          cap?: string | null
+          citta?: string | null
+          created_at?: string
+          email?: string | null
+          id?: string
+          indirizzo?: string | null
+          nome?: string
+          note?: string | null
+          provincia?: string | null
+          sito_web?: string | null
+          telefono?: string | null
+          tipo?: Database["public"]["Enums"]["tipo_azienda"]
+        }
+        Relationships: []
+      }
+      categorie_prodotto: {
+        Row: {
+          descrizione: string | null
+          id: string
+          nome: string
+        }
+        Insert: {
+          descrizione?: string | null
+          id?: string
+          nome: string
+        }
+        Update: {
+          descrizione?: string | null
+          id?: string
+          nome?: string
+        }
+        Relationships: []
+      }
+      contatti: {
+        Row: {
+          azienda_id: string
+          cognome: string
+          created_at: string
+          email: string | null
+          id: string
+          nome: string
+          note: string | null
+          ruolo: string | null
+          telefono: string | null
+        }
+        Insert: {
+          azienda_id: string
+          cognome: string
+          created_at?: string
+          email?: string | null
+          id?: string
+          nome: string
+          note?: string | null
+          ruolo?: string | null
+          telefono?: string | null
+        }
+        Update: {
+          azienda_id?: string
+          cognome?: string
+          created_at?: string
+          email?: string | null
+          id?: string
+          nome?: string
+          note?: string | null
+          ruolo?: string | null
+          telefono?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "contatti_azienda_id_fkey"
+            columns: ["azienda_id"]
+            isOneToOne: false
+            referencedRelation: "aziende"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      fornitori_categorie: {
+        Row: {
+          categoria_id: string
+          fornitore_id: string
+          id: string
+        }
+        Insert: {
+          categoria_id: string
+          fornitore_id: string
+          id?: string
+        }
+        Update: {
+          categoria_id?: string
+          fornitore_id?: string
+          id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "fornitori_categorie_categoria_id_fkey"
+            columns: ["categoria_id"]
+            isOneToOne: false
+            referencedRelation: "categorie_prodotto"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "fornitori_categorie_fornitore_id_fkey"
+            columns: ["fornitore_id"]
+            isOneToOne: false
+            referencedRelation: "aziende"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      interessi_clienti: {
+        Row: {
+          categoria_id: string
+          cliente_id: string
+          id: string
+        }
+        Insert: {
+          categoria_id: string
+          cliente_id: string
+          id?: string
+        }
+        Update: {
+          categoria_id?: string
+          cliente_id?: string
+          id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "interessi_clienti_categoria_id_fkey"
+            columns: ["categoria_id"]
+            isOneToOne: false
+            referencedRelation: "categorie_prodotto"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "interessi_clienti_cliente_id_fkey"
+            columns: ["cliente_id"]
+            isOneToOne: false
+            referencedRelation: "aziende"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      prodotti: {
+        Row: {
+          categoria_id: string
+          codice: string | null
+          created_at: string
+          descrizione: string | null
+          id: string
+          nome: string
+        }
+        Insert: {
+          categoria_id: string
+          codice?: string | null
+          created_at?: string
+          descrizione?: string | null
+          id?: string
+          nome: string
+        }
+        Update: {
+          categoria_id?: string
+          codice?: string | null
+          created_at?: string
+          descrizione?: string | null
+          id?: string
+          nome?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "prodotti_categoria_id_fkey"
+            columns: ["categoria_id"]
+            isOneToOne: false
+            referencedRelation: "categorie_prodotto"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
     }
     Views: {
       [_ in never]: never
@@ -23,7 +230,7 @@ export type Database = {
       [_ in never]: never
     }
     Enums: {
-      [_ in never]: never
+      tipo_azienda: "cliente" | "fornitore" | "entrambi"
     }
     CompositeTypes: {
       [_ in never]: never
@@ -150,6 +357,8 @@ export type CompositeTypes<
 
 export const Constants = {
   public: {
-    Enums: {},
+    Enums: {
+      tipo_azienda: ["cliente", "fornitore", "entrambi"],
+    },
   },
 } as const
